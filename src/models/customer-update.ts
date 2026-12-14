@@ -1,16 +1,13 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import {
-  status2AffiliaterailComCustomersApiSchema,
-  type Status2AffiliaterailComCustomersApi,
-} from "./status2-affiliaterail-com-customers-api.js";
+import { statusCustomerUpdateSchema, type StatusCustomerUpdate } from "./status-customer-update.js";
 
 export type CustomerUpdate = {
   email?: string | null;
   name?: string | null;
   identifier?: string | null;
   /** `refunded` is written by the refund itself */
-  status?: Status2AffiliaterailComCustomersApi;
+  status?: StatusCustomerUpdate;
   /** Reassign; recorded as manual attribution */
   partnerId?: string;
   /** Your own key/value data, stored as given */
@@ -23,7 +20,7 @@ const customerUpdateProperties: s.Shape<CustomerUpdate> = {
   email: s.optionalNullable(s.string()),
   name: s.optionalNullable(s.string()),
   identifier: s.optionalNullable(s.string()),
-  status: s.optional(s.lazy(() => status2AffiliaterailComCustomersApiSchema)),
+  status: s.optional(s.lazy(() => statusCustomerUpdateSchema)),
   partnerId: s.optional(s.string()),
   metadata: s.optionalNullable(s.record(s.string(), s.unknown())),
   _keysMap: {

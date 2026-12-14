@@ -1,16 +1,13 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { payoutTermSchema, type PayoutTerm } from "./payout-term.js";
-import {
-  statusAffiliaterailComProgramsApiSchema,
-  type StatusAffiliaterailComProgramsApi,
-} from "./status-affiliaterail-com-programs-api.js";
+import { statusSequenceSchema, type StatusSequence } from "./status-sequence.js";
 
 export type ProgramUpdate = {
   name?: string;
   productName?: string;
   websiteUrl?: string;
-  status?: StatusAffiliaterailComProgramsApi;
+  status?: StatusSequence;
   termsUrl?: string | null;
   cookieDays?: number;
   commissionOnNetRevenue?: boolean;
@@ -29,7 +26,7 @@ const programUpdateProperties: s.Shape<ProgramUpdate> = {
   name: s.optional(s.string()),
   productName: s.optional(s.string()),
   websiteUrl: s.optional(s.string()),
-  status: s.optional(s.lazy(() => statusAffiliaterailComProgramsApiSchema)),
+  status: s.optional(s.lazy(() => statusSequenceSchema)),
   termsUrl: s.optionalNullable(s.string()),
   cookieDays: s.optional(s.int()),
   commissionOnNetRevenue: s.optional(s.boolean()),

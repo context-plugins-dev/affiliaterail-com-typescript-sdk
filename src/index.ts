@@ -42,7 +42,7 @@ export { balanceSchema, type Balance } from "./models/balance.js";
 export { balanceListSchema, type BalanceList } from "./models/balance-list.js";
 export { BillingType, billingTypeSchema } from "./models/billing-type.js";
 export { branchSchema, type Branch } from "./models/branch.js";
-export { branch1Schema, type Branch1 } from "./models/branch1.js";
+export { branchWithoutPositionSchema, type BranchWithoutPosition } from "./models/branch-without-position.js";
 export { brandSchema, type Brand } from "./models/brand.js";
 export { campaignSchema, type Campaign } from "./models/campaign.js";
 export { campaignListSchema, type CampaignList } from "./models/campaign-list.js";
@@ -60,10 +60,19 @@ export { commissionListSchema, type CommissionList } from "./models/commission-l
 export { commissionRejectSchema, type CommissionReject } from "./models/commission-reject.js";
 export { competitorSchema, type Competitor } from "./models/competitor.js";
 export { conditionSchema, type Condition } from "./models/condition.js";
-export { condition1Schema, type Condition1 } from "./models/condition1.js";
-export { condition2Schema, type Condition2 } from "./models/condition2.js";
-export { condition3Schema, type Condition3 } from "./models/condition3.js";
-export { condition4Schema, type Condition4 } from "./models/unions/condition4.js";
+export { conditionRuleBranchSchema, type ConditionRuleBranch } from "./models/condition-rule-branch.js";
+export {
+  conditionRuleBranchAnyOfSchema,
+  type ConditionRuleBranchAnyOf,
+} from "./models/unions/condition-rule-branch-any-of.js";
+export {
+  conditionRuleBranchWithAnySchema,
+  type ConditionRuleBranchWithAny,
+} from "./models/condition-rule-branch-with-any.js";
+export {
+  conditionRuleBranchWithNotSchema,
+  type ConditionRuleBranchWithNot,
+} from "./models/condition-rule-branch-with-not.js";
 export { countDeltaSchema, type CountDelta } from "./models/count-delta.js";
 export { countsSchema, type Counts } from "./models/counts.js";
 export { couponSchema, type Coupon } from "./models/coupon.js";
@@ -86,21 +95,24 @@ export { Deliverability, deliverabilitySchema } from "./models/deliverability.js
 export { Dimension, dimensionSchema } from "./models/dimension.js";
 export { Direction, directionSchema } from "./models/direction.js";
 export { doNotContactSchema, type DoNotContact } from "./models/do-not-contact.js";
-export { doNotContact1Schema, type DoNotContact1 } from "./models/do-not-contact1.js";
+export {
+  doNotContactFinderProspectUpdateSchema,
+  type DoNotContactFinderProspectUpdate,
+} from "./models/do-not-contact-finder-prospect-update.js";
 export { drillDownConfigSchema, type DrillDownConfig } from "./models/drill-down-config.js";
 export { durationSchema, type Duration } from "./models/duration.js";
 export { entryModelSchema, type EntryModel } from "./models/entry-model.js";
 export { errorSchema, type Error } from "./models/error.js";
-export { error1Schema, type Error1 } from "./models/error1.js";
-export {
-  error1AffiliaterailComTaxFormsApiSchema,
-  type Error1AffiliaterailComTaxFormsApi,
-} from "./models/error1-affiliaterail-com-tax-forms-api.js";
 export {
   errorAffiliaterailComRecruitAffiliatesWebhooksApiSchema,
   type ErrorAffiliaterailComRecruitAffiliatesWebhooksApi,
 } from "./models/error-affiliaterail-com-recruit-affiliates-webhooks-api.js";
 export { errorErrorSchema, type ErrorError } from "./models/error-error.js";
+export { errorWithTypeSchema, type ErrorWithType } from "./models/error-with-type.js";
+export {
+  errorWithTypeAffiliaterailComTaxFormsApiSchema,
+  type ErrorWithTypeAffiliaterailComTaxFormsApi,
+} from "./models/error-with-type-affiliaterail-com-tax-forms-api.js";
 export { excludedSchema, type Excluded } from "./models/excluded.js";
 export { finderActivitySchema, type FinderActivity } from "./models/finder-activity.js";
 export { finderActivityPageSchema, type FinderActivityPage } from "./models/finder-activity-page.js";
@@ -252,15 +264,7 @@ export { inboundSigningSchema, type InboundSigning } from "./models/inbound-sign
 export { inboundSigningUpdateSchema, type InboundSigningUpdate } from "./models/inbound-signing-update.js";
 export { Interval, intervalSchema } from "./models/interval.js";
 export { Kind, kindSchema } from "./models/kind.js";
-export { Kind1, kind1Schema } from "./models/kind1.js";
-export {
-  Kind1AffiliaterailComRecruitAffiliatesAiApi,
-  kind1AffiliaterailComRecruitAffiliatesAiApiSchema,
-} from "./models/kind1-affiliaterail-com-recruit-affiliates-ai-api.js";
-export { Kind2, kind2Schema } from "./models/kind2.js";
-export { Kind3, kind3Schema } from "./models/kind3.js";
-export { Kind5, kind5Schema } from "./models/kind5.js";
-export { Kind7, kind7Schema } from "./models/kind7.js";
+export { KindActor, kindActorSchema } from "./models/kind-actor.js";
 export {
   KindAffiliaterailComRecruitAffiliatesWebhooksApi,
   kindAffiliaterailComRecruitAffiliatesWebhooksApiSchema,
@@ -273,6 +277,14 @@ export {
   KindAffiliaterailComResourcesApi,
   kindAffiliaterailComResourcesApiSchema,
 } from "./models/kind-affiliaterail-com-resources-api.js";
+export { KindDuration, kindDurationSchema } from "./models/kind-duration.js";
+export { KindFinderCloneSeed, kindFinderCloneSeedSchema } from "./models/kind-finder-clone-seed.js";
+export {
+  KindFinderWebhookEndpointCreate,
+  kindFinderWebhookEndpointCreateSchema,
+} from "./models/kind-finder-webhook-endpoint-create.js";
+export { KindSearch, kindSearchSchema } from "./models/kind-search.js";
+export { KindSource, kindSourceSchema } from "./models/kind-source.js";
 export { LastDirection, lastDirectionSchema } from "./models/last-direction.js";
 export { linkSchema, type Link } from "./models/link.js";
 export { linkCreateSchema, type LinkCreate } from "./models/link-create.js";
@@ -315,7 +327,7 @@ export { programStatsSchema, type ProgramStats } from "./models/program-stats.js
 export { programUpdateSchema, type ProgramUpdate } from "./models/program-update.js";
 export { RateType, rateTypeSchema } from "./models/rate-type.js";
 export { Reason, reasonSchema } from "./models/reason.js";
-export { Reason1, reason1Schema } from "./models/reason1.js";
+export { ReasonDoNotContact, reasonDoNotContactSchema } from "./models/reason-do-not-contact.js";
 export { referralSchema, type Referral } from "./models/referral.js";
 export { referralListSchema, type ReferralList } from "./models/referral-list.js";
 export { refundResultSchema, type RefundResult } from "./models/refund-result.js";
@@ -359,9 +371,9 @@ export { SizePreference, sizePreferenceSchema } from "./models/size-preference.j
 export { skippedSchema, type Skipped } from "./models/skipped.js";
 export { sourceSchema, type Source } from "./models/source.js";
 export { Stage, stageSchema } from "./models/stage.js";
-export { Stage7, stage7Schema } from "./models/stage7.js";
+export { StageFinderStageChange, stageFinderStageChangeSchema } from "./models/stage-finder-stage-change.js";
 export { State, stateSchema } from "./models/state.js";
-export { State1, state1Schema } from "./models/state1.js";
+export { StateFinderSearch, stateFinderSearchSchema } from "./models/state-finder-search.js";
 export { statsSchema, type Stats } from "./models/stats.js";
 export {
   statsAffiliaterailComGroupsApiSchema,
@@ -376,27 +388,6 @@ export {
   type StatsAffiliaterailComMessagingApi,
 } from "./models/stats-affiliaterail-com-messaging-api.js";
 export { Status, statusSchema } from "./models/status.js";
-export { Status1, status1Schema } from "./models/status1.js";
-export {
-  Status1AffiliaterailComMessagingApi,
-  status1AffiliaterailComMessagingApiSchema,
-} from "./models/status1-affiliaterail-com-messaging-api.js";
-export {
-  Status1AffiliaterailComPartnersApi,
-  status1AffiliaterailComPartnersApiSchema,
-} from "./models/status1-affiliaterail-com-partners-api.js";
-export {
-  Status1AffiliaterailComRiskApi,
-  status1AffiliaterailComRiskApiSchema,
-} from "./models/status1-affiliaterail-com-risk-api.js";
-export {
-  Status2AffiliaterailComCustomersApi,
-  status2AffiliaterailComCustomersApiSchema,
-} from "./models/status2-affiliaterail-com-customers-api.js";
-export {
-  Status2AffiliaterailComPartnersApi,
-  status2AffiliaterailComPartnersApiSchema,
-} from "./models/status2-affiliaterail-com-partners-api.js";
 export {
   StatusAffiliaterailComCommissionRulesApi,
   statusAffiliaterailComCommissionRulesApiSchema,
@@ -426,10 +417,6 @@ export {
   statusAffiliaterailComPayoutsApiSchema,
 } from "./models/status-affiliaterail-com-payouts-api.js";
 export {
-  StatusAffiliaterailComProgramsApi,
-  statusAffiliaterailComProgramsApiSchema,
-} from "./models/status-affiliaterail-com-programs-api.js";
-export {
   StatusAffiliaterailComRecruitAffiliatesWebhooksApi,
   statusAffiliaterailComRecruitAffiliatesWebhooksApiSchema,
 } from "./models/status-affiliaterail-com-recruit-affiliates-webhooks-api.js";
@@ -449,6 +436,12 @@ export {
   StatusAffiliaterailComTaxFormsApi,
   statusAffiliaterailComTaxFormsApiSchema,
 } from "./models/status-affiliaterail-com-tax-forms-api.js";
+export { StatusCustomerUpdate, statusCustomerUpdateSchema } from "./models/status-customer-update.js";
+export { StatusOpen, statusOpenSchema } from "./models/status-open.js";
+export { StatusPartnerCreate, statusPartnerCreateSchema } from "./models/status-partner-create.js";
+export { StatusPending, statusPendingSchema } from "./models/status-pending.js";
+export { StatusRefunded, statusRefundedSchema } from "./models/status-refunded.js";
+export { StatusSequence, statusSequenceSchema } from "./models/status-sequence.js";
 export { Strictness, strictnessSchema } from "./models/strictness.js";
 export { tagSchema, type Tag } from "./models/tag.js";
 export { tagCreateSchema, type TagCreate } from "./models/tag-create.js";
@@ -465,20 +458,20 @@ export {
   triggerAffiliaterailComMessagingApiSchema,
 } from "./models/trigger-affiliaterail-com-messaging-api.js";
 export { Type, typeSchema } from "./models/type.js";
-export { Type1, type1Schema } from "./models/type1.js";
-export {
-  Type1AffiliaterailComTaxFormsApi,
-  type1AffiliaterailComTaxFormsApiSchema,
-} from "./models/type1-affiliaterail-com-tax-forms-api.js";
-export { Type2, type2Schema } from "./models/type2.js";
-export { Type3, type3Schema } from "./models/type3.js";
 export {
   TypeAffiliaterailComTaxFormsApi,
   typeAffiliaterailComTaxFormsApiSchema,
 } from "./models/type-affiliaterail-com-tax-forms-api.js";
+export { TypeError, typeErrorSchema } from "./models/type-error.js";
+export { TypeFinderDealRate, typeFinderDealRateSchema } from "./models/type-finder-deal-rate.js";
+export { TypeFinderSearch, typeFinderSearchSchema } from "./models/type-finder-search.js";
+export { TypeFinderSearchCreate, typeFinderSearchCreateSchema } from "./models/type-finder-search-create.js";
 export { understoodSchema, type Understood } from "./models/understood.js";
 export { v1Partners409ErrorSchema, type V1Partners409Error } from "./models/v1-partners409-error.js";
-export { v1Partners409Error1Schema, type V1Partners409Error1 } from "./models/v1-partners409-error1.js";
+export {
+  v1Partners409ErrorPostV1PartnersSchema,
+  type V1Partners409ErrorPostV1Partners,
+} from "./models/v1-partners409-error-post-v1-partners.js";
 export { v1PartnersSsoRequestSchema, type V1PartnersSsoRequest } from "./models/v1-partners-sso-request.js";
 export { v1SalesRefundRequestSchema, type V1SalesRefundRequest } from "./models/v1-sales-refund-request.js";
 export {
@@ -514,14 +507,20 @@ export { Filter, filterSchema } from "./models/filter.js";
 export { Granularity, granularitySchema } from "./models/granularity.js";
 export { HasEmail, hasEmailSchema } from "./models/has-email.js";
 export { includeSchema, type Include } from "./models/unions/include.js";
-export { include1Schema, type Include1 } from "./models/unions/include1.js";
+export {
+  includeGetV1ProgramsByIdSchema,
+  type IncludeGetV1ProgramsById,
+} from "./models/unions/include-get-v1-programs-by-id.js";
 export { Refunded, refundedSchema } from "./models/refunded.js";
 export { Sort, sortSchema } from "./models/sort.js";
-export { Stage12, stage12Schema } from "./models/stage12.js";
-export { Status2, status2Schema } from "./models/status2.js";
+export { StageGetV1FinderLanes, stageGetV1FinderLanesSchema } from "./models/stage-get-v1-finder-lanes.js";
+export {
+  StatusGetV1CommissionsMaturing,
+  statusGetV1CommissionsMaturingSchema,
+} from "./models/status-get-v1-commissions-maturing.js";
 export { View, viewSchema } from "./models/view.js";
-export { View1, view1Schema } from "./models/view1.js";
-export { View2, view2Schema } from "./models/view2.js";
+export { ViewGetV1FinderSaved, viewGetV1FinderSavedSchema } from "./models/view-get-v1-finder-saved.js";
+export { ViewGetV1FinderThreads, viewGetV1FinderThreadsSchema } from "./models/view-get-v1-finder-threads.js";
 
 export {
   CoreError as AffiliaterailComError,

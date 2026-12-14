@@ -6,7 +6,7 @@ export type FinderHideResult = {
   object?: "finder_hide_result";
   hidden: string[];
   /** What the reason changed in the brand's settings, if anything */
-  effects: Record<string, unknown>[];
+  effects: unknown[];
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -14,7 +14,7 @@ export type FinderHideResult = {
 const finderHideResultProperties: s.Shape<FinderHideResult> = {
   object: s.defaulted(s.literal("finder_hide_result"), "finder_hide_result"),
   hidden: s.array(s.string()),
-  effects: s.array(s.record(s.string(), s.unknown())),
+  effects: s.array(s.unknown()),
 };
 
 export const finderHideResultInternalSchema: Schema<FinderHideResult> = s.object<FinderHideResult>(

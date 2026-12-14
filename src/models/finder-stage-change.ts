@@ -1,10 +1,10 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { stage7Schema, type Stage7 } from "./stage7.js";
+import { stageFinderStageChangeSchema, type StageFinderStageChange } from "./stage-finder-stage-change.js";
 
 export type FinderStageChange = {
   /** `activated` can't be set by hand: agree the terms and add them to AffiliateRail in the app. */
-  stage: Stage7;
+  stage: StageFinderStageChange;
   /** Required for `declined` and `on_hold`: a reason key from the app's list */
   reason?: string;
   /** Drop the card into this lane of the new stage. Leave out for the stage's main column. */
@@ -14,7 +14,7 @@ export type FinderStageChange = {
 };
 
 const finderStageChangeProperties: s.Shape<FinderStageChange> = {
-  stage: stage7Schema,
+  stage: stageFinderStageChangeSchema,
   reason: s.optional(s.string()),
   laneId: s.optional(s.string()),
   _keysMap: {

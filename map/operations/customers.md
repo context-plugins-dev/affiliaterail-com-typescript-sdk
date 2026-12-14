@@ -49,7 +49,7 @@ Accessor: `client.customers` · Source: `src/resources/customers.ts` · 5 operat
 | `expand` | `query` | `expand[]` | `Expand` | no |
 | `include` | `query` | `include[]` | `Include` | no |
 | `partnerId` | `query` | `partner_id` | `string` | no |
-| `status` | `query` | — | `Status1` | no |
+| `status` | `query` | — | `StatusRefunded` | no |
 | `email` | `query` | — | `string` | no |
 | `externalCustomerId` | `query` | `external_customer_id` | `string` | no |
 
@@ -57,7 +57,7 @@ Accessor: `client.customers` · Source: `src/resources/customers.ts` · 5 operat
 | --- | --- | --- |
 | `Expand` | `expandSchema` | `src/models/unions/expand.ts` |
 | `Include` | `includeSchema` | `src/models/unions/include.ts` |
-| `Status1` | `status1Schema` | `src/models/status1.ts` |
+| `StatusRefunded` | `statusRefundedSchema` | `src/models/status-refunded.ts` |
 | `CustomerList` | `customerListSchema` | `src/models/customer-list.ts` |
 | `Error` | `errorSchema` | `src/models/error.ts` |
 

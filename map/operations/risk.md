@@ -21,14 +21,14 @@ Accessor: `client.risk` · Source: `src/resources/risk.ts` · 3 operations · Re
 | Field | Channel | Wire | Type | Req |
 | --- | --- | --- | --- | --- |
 | `programId` | `query` | `program_id` | `string` | yes |
-| `status` | `query` | — | `Status1AffiliaterailComRiskApi` | no |
+| `status` | `query` | — | `StatusOpen` | no |
 | `partnerId` | `query` | `partner_id` | `string` | no |
 | `limit` | `query` | — | `string` | no |
 | `offset` | `query` | — | `string` | no |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `Status1AffiliaterailComRiskApi` | `status1AffiliaterailComRiskApiSchema` | `src/models/status1-affiliaterail-com-risk-api.ts` |
+| `StatusOpen` | `statusOpenSchema` | `src/models/status-open.ts` |
 | `RiskFlagList` | `riskFlagListSchema` | `src/models/risk-flag-list.ts` |
 | `Error` | `errorSchema` | `src/models/error.ts` |
 

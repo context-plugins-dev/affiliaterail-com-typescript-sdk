@@ -1,6 +1,6 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { type3Schema, type Type3 } from "./type3.js";
+import { typeFinderSearchCreateSchema, type TypeFinderSearchCreate } from "./type-finder-search-create.js";
 
 export type FinderSearchCreate = {
   /** Which brand. Defaults to the organization's oldest. */
@@ -9,7 +9,7 @@ export type FinderSearchCreate = {
    * `topic`: who writes about a subject. `competitor`: who promotes a competitor. `lookalike`:
    * YouTube channels like one you name.
    */
-  type: Type3;
+  type: TypeFinderSearchCreate;
   /**
    * The topic (3 to 80 characters), the competitor's domain or YouTube handle, or a YouTube
    * channel, handle or video link
@@ -23,7 +23,7 @@ export type FinderSearchCreate = {
 
 const finderSearchCreateProperties: s.Shape<FinderSearchCreate> = {
   brandId: s.optional(s.string()),
-  type: type3Schema,
+  type: typeFinderSearchCreateSchema,
   seed: s.string(),
   country: s.optional(s.string()),
   _keysMap: {

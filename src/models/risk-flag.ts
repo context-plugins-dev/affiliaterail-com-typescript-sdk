@@ -11,10 +11,7 @@ import {
   type PartnerAffiliaterailComRiskApi,
 } from "./partner-affiliaterail-com-risk-api.js";
 import { severitySchema, type Severity } from "./severity.js";
-import {
-  status1AffiliaterailComRiskApiSchema,
-  type Status1AffiliaterailComRiskApi,
-} from "./status1-affiliaterail-com-risk-api.js";
+import { statusOpenSchema, type StatusOpen } from "./status-open.js";
 
 export type RiskFlag = {
   /** Prefixed id (`rsk_…`) */
@@ -23,7 +20,7 @@ export type RiskFlag = {
   object?: "risk_flag";
   kind: string;
   severity: Severity;
-  status: Status1AffiliaterailComRiskApi;
+  status: StatusOpen;
   /** What the check saw: rates, ids, windows */
   evidence: Record<string, unknown>;
   partner: PartnerAffiliaterailComRiskApi | null;
@@ -43,7 +40,7 @@ const riskFlagProperties: s.Shape<RiskFlag> = {
   object: s.defaulted(s.literal("risk_flag"), "risk_flag"),
   kind: s.string(),
   severity: severitySchema,
-  status: status1AffiliaterailComRiskApiSchema,
+  status: statusOpenSchema,
   evidence: s.record(s.string(), s.unknown()),
   partner: s.nullable(s.lazy(() => partnerAffiliaterailComRiskApiInternalSchema)),
   customer: s.nullable(s.lazy(() => customerAffiliaterailComRiskApiInternalSchema)),

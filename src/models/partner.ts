@@ -1,10 +1,7 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { partnerStatsInternalSchema, partnerStatsSchema, type PartnerStats } from "./partner-stats.js";
-import {
-  status1AffiliaterailComPartnersApiSchema,
-  type Status1AffiliaterailComPartnersApi,
-} from "./status1-affiliaterail-com-partners-api.js";
+import { statusPendingSchema, type StatusPending } from "./status-pending.js";
 
 export type Partner = {
   /** Prefixed id (`part_…`) */
@@ -25,7 +22,7 @@ export type Partner = {
   languageCode: string | null;
   /** The `?ref=` value */
   handle: string;
-  status: Status1AffiliaterailComPartnersApi;
+  status: StatusPending;
   declineReason: string | null;
   suspensionReason: string | null;
   /** The program's currency; every amount on this partner is in it */
@@ -64,7 +61,7 @@ const partnerProperties: s.Shape<Partner> = {
   countryCode: s.nullable(s.string()),
   languageCode: s.nullable(s.string()),
   handle: s.string(),
-  status: status1AffiliaterailComPartnersApiSchema,
+  status: statusPendingSchema,
   declineReason: s.nullable(s.string()),
   suspensionReason: s.nullable(s.string()),
   currency: s.string(),

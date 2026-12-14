@@ -4,10 +4,7 @@ import { payoutMethodSchema, type PayoutMethod } from "./payout-method.js";
 import { payoutTermSchema, type PayoutTerm } from "./payout-term.js";
 import { processorSchema, type Processor } from "./processor.js";
 import { programStatsSchema, type ProgramStats } from "./program-stats.js";
-import {
-  statusAffiliaterailComProgramsApiSchema,
-  type StatusAffiliaterailComProgramsApi,
-} from "./status-affiliaterail-com-programs-api.js";
+import { statusSequenceSchema, type StatusSequence } from "./status-sequence.js";
 
 export type Program = {
   /** Prefixed id (`prg_…`) */
@@ -19,7 +16,7 @@ export type Program = {
   websiteUrl: string;
   /** ISO-4217 */
   currency: string;
-  status: StatusAffiliaterailComProgramsApi;
+  status: StatusSequence;
   subdomain: string;
   customDomain: string | null;
   termsUrl: string | null;
@@ -53,7 +50,7 @@ const programProperties: s.Shape<Program> = {
   productName: s.string(),
   websiteUrl: s.string(),
   currency: s.string(),
-  status: statusAffiliaterailComProgramsApiSchema,
+  status: statusSequenceSchema,
   subdomain: s.string(),
   customDomain: s.nullable(s.string()),
   termsUrl: s.nullable(s.string()),

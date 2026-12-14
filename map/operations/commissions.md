@@ -89,13 +89,13 @@ Accessor: `client.commissions` · Source: `src/resources/commissions.ts` · 6 op
 | `expand` | `query` | `expand[]` | `Expand` | no |
 | `include` | `query` | `include[]` | `Include` | no |
 | `partnerId` | `query` | `partner_id` | `string` | no |
-| `status` | `query` | — | `Status2` | no |
+| `status` | `query` | — | `StatusGetV1CommissionsMaturing` | no |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `Expand` | `expandSchema` | `src/models/unions/expand.ts` |
 | `Include` | `includeSchema` | `src/models/unions/include.ts` |
-| `Status2` | `status2Schema` | `src/models/status2.ts` |
+| `StatusGetV1CommissionsMaturing` | `statusGetV1CommissionsMaturingSchema` | `src/models/status-get-v1-commissions-maturing.ts` |
 | `MaturingCommissionList` | `maturingCommissionListSchema` | `src/models/maturing-commission-list.ts` |
 | `Error` | `errorSchema` | `src/models/error.ts` |
 

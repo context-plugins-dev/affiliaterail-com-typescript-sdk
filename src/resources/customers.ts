@@ -17,7 +17,7 @@ import {
 import { customerInternalSchema, type Customer } from "../models/customer.js";
 import { deletedInternalSchema, type Deleted } from "../models/deleted.js";
 import { errorSchema, type Error } from "../models/error.js";
-import { status1Schema, type Status1 } from "../models/status1.js";
+import { statusRefundedSchema, type StatusRefunded } from "../models/status-refunded.js";
 import { expandSchema, type Expand } from "../models/unions/expand.js";
 import { includeSchema, type Include } from "../models/unions/include.js";
 import type { Servers } from "../servers.js";
@@ -108,7 +108,7 @@ export class Customers {
           { name: "expand[]", value: request.expand, schema: s.optional(s.lazy(() => expandSchema)) },
           { name: "include[]", value: request.include, schema: s.optional(s.lazy(() => includeSchema)) },
           { name: "partner_id", value: request.partnerId, schema: s.optional(s.string()) },
-          { name: "status", value: request.status, schema: s.optional(s.lazy(() => status1Schema)) },
+          { name: "status", value: request.status, schema: s.optional(s.lazy(() => statusRefundedSchema)) },
           { name: "email", value: request.email, schema: s.optional(s.string()) },
           { name: "external_customer_id", value: request.externalCustomerId, schema: s.optional(s.string()) },
         ],
@@ -291,7 +291,7 @@ export namespace Customers {
     /** Nothing to include on this resource */
     include?: Include;
     partnerId?: string;
-    status?: Status1;
+    status?: StatusRefunded;
     email?: string;
     externalCustomerId?: string;
   };

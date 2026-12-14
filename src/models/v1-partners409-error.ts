@@ -3,14 +3,14 @@ import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { partnerInternalSchema, partnerSchema, type Partner } from "./partner.js";
 
 export type V1Partners409Error = {
-  error?: Record<string, unknown>;
+  error?: unknown;
   existing: Partner;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
 
 const v1Partners409ErrorProperties: s.Shape<V1Partners409Error> = {
-  error: s.optional(s.record(s.string(), s.unknown())),
+  error: s.optional(s.unknown()),
   existing: partnerInternalSchema,
 };
 

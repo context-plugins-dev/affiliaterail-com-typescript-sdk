@@ -18,10 +18,7 @@ import {
   type PartnerUpdate,
 } from "../models/partner-update.js";
 import { partnerInternalSchema, type Partner } from "../models/partner.js";
-import {
-  status1AffiliaterailComPartnersApiSchema,
-  type Status1AffiliaterailComPartnersApi,
-} from "../models/status1-affiliaterail-com-partners-api.js";
+import { statusPendingSchema, type StatusPending } from "../models/status-pending.js";
 import { expandSchema, type Expand } from "../models/unions/expand.js";
 import { includeSchema, type Include } from "../models/unions/include.js";
 import {
@@ -30,9 +27,9 @@ import {
   type V1PartnersSsoRequest,
 } from "../models/v1-partners-sso-request.js";
 import {
-  v1Partners409Error1InternalSchema,
-  type V1Partners409Error1,
-} from "../models/v1-partners409-error1.js";
+  v1Partners409ErrorPostV1PartnersInternalSchema,
+  type V1Partners409ErrorPostV1Partners,
+} from "../models/v1-partners409-error-post-v1-partners.js";
 import type { Servers } from "../servers.js";
 
 export class Partners {
@@ -118,11 +115,7 @@ export class Partners {
           { name: "ending_before", value: request.endingBefore, schema: s.optional(s.string()) },
           { name: "expand[]", value: request.expand, schema: s.optional(s.lazy(() => expandSchema)) },
           { name: "include[]", value: request.include, schema: s.optional(s.lazy(() => includeSchema)) },
-          {
-            name: "status",
-            value: request.status,
-            schema: s.optional(s.lazy(() => status1AffiliaterailComPartnersApiSchema)),
-          },
+          { name: "status", value: request.status, schema: s.optional(s.lazy(() => statusPendingSchema)) },
           { name: "group_id", value: request.groupId, schema: s.optional(s.string()) },
           { name: "email", value: request.email, schema: s.optional(s.string()) },
           { name: "handle", value: request.handle, schema: s.optional(s.string()) },
@@ -348,7 +341,7 @@ export namespace Partners {
     expand?: Expand;
     /** Extras to include: stats, tags */
     include?: Include;
-    status?: Status1AffiliaterailComPartnersApi;
+    status?: StatusPending;
     groupId?: string;
     email?: string;
     handle?: string;
@@ -422,7 +415,7 @@ export namespace Partners {
       | Declared<"error2", Error>
       | Declared<"error3", Error>
       | Declared<"error4", Error>
-      | Declared<"v1Partners409Error1", V1Partners409Error1>
+      | Declared<"v1Partners409ErrorPostV1Partners", V1Partners409ErrorPostV1Partners>
       | Declared<"error5", Error>
       | Declared<"error6", Error>
       | Undeclared;
@@ -434,8 +427,8 @@ export namespace Partners {
       { on: 404, kind: "error4", decode: { kind: "json", schema: errorSchema } },
       {
         on: 409,
-        kind: "v1Partners409Error1",
-        decode: { kind: "json", schema: v1Partners409Error1InternalSchema },
+        kind: "v1Partners409ErrorPostV1Partners",
+        decode: { kind: "json", schema: v1Partners409ErrorPostV1PartnersInternalSchema },
       },
       { on: 422, kind: "error5", decode: { kind: "json", schema: errorSchema } },
       { on: 429, kind: "error6", decode: { kind: "json", schema: errorSchema } },
@@ -496,7 +489,7 @@ export namespace Partners {
       | Declared<"error4", Error>
       | Declared<"error5", Error>
       | Declared<"error6", Error>
-      | Declared<"error501", Record<string, unknown>>
+      | Declared<"error501", unknown>
       | Undeclared;
 
     static readonly errors: ErrorDecoders<PostV1PartnersByIdSsoError> = [
@@ -506,7 +499,7 @@ export namespace Partners {
       { on: 404, kind: "error4", decode: { kind: "json", schema: errorSchema } },
       { on: 422, kind: "error5", decode: { kind: "json", schema: errorSchema } },
       { on: 429, kind: "error6", decode: { kind: "json", schema: errorSchema } },
-      { on: 501, kind: "error501", decode: { kind: "json", schema: s.record(s.string(), s.unknown()) } },
+      { on: 501, kind: "error501", decode: { kind: "json", schema: s.unknown() } },
     ];
   }
 }

@@ -1,7 +1,7 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { processorSchema, type Processor } from "./processor.js";
-import { status1Schema, type Status1 } from "./status1.js";
+import { statusRefundedSchema, type StatusRefunded } from "./status-refunded.js";
 import { trackedBySchema, type TrackedBy } from "./tracked-by.js";
 
 export type Customer = {
@@ -25,7 +25,7 @@ export type Customer = {
   email: string | null;
   name: string | null;
   identifier: string | null;
-  status: Status1;
+  status: StatusRefunded;
   trackedBy: TrackedBy;
   /** ISO-8601, UTC */
   leadAt: Date | null;
@@ -55,7 +55,7 @@ const customerProperties: s.Shape<Customer> = {
   email: s.nullable(s.string()),
   name: s.nullable(s.string()),
   identifier: s.nullable(s.string()),
-  status: status1Schema,
+  status: statusRefundedSchema,
   trackedBy: trackedBySchema,
   leadAt: s.nullable(s.dateTime()),
   convertedAt: s.nullable(s.dateTime()),

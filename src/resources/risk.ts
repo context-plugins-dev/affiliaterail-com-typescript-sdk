@@ -15,10 +15,7 @@ import {
   type RiskFlagResolve,
 } from "../models/risk-flag-resolve.js";
 import { riskFlagInternalSchema, type RiskFlag } from "../models/risk-flag.js";
-import {
-  status1AffiliaterailComRiskApiSchema,
-  type Status1AffiliaterailComRiskApi,
-} from "../models/status1-affiliaterail-com-risk-api.js";
+import { statusOpenSchema, type StatusOpen } from "../models/status-open.js";
 import type { Servers } from "../servers.js";
 
 export class Risk {
@@ -63,11 +60,7 @@ export class Risk {
         pathParams: [],
         query: [
           { name: "program_id", value: request.programId, schema: s.string() },
-          {
-            name: "status",
-            value: request.status,
-            schema: s.optional(s.lazy(() => status1AffiliaterailComRiskApiSchema)),
-          },
+          { name: "status", value: request.status, schema: s.optional(s.lazy(() => statusOpenSchema)) },
           { name: "partner_id", value: request.partnerId, schema: s.optional(s.string()) },
           { name: "limit", value: request.limit, schema: s.optional(s.string()) },
           { name: "offset", value: request.offset, schema: s.optional(s.string()) },
@@ -165,7 +158,7 @@ export class Risk {
 export namespace Risk {
   export type GetV1RiskFlagsRequest = {
     programId: string;
-    status?: Status1AffiliaterailComRiskApi;
+    status?: StatusOpen;
     partnerId?: string;
     /** 1 to 100, default 50 */
     limit?: string;

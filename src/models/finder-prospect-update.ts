@@ -1,6 +1,9 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { doNotContact1Schema, type DoNotContact1 } from "./do-not-contact1.js";
+import {
+  doNotContactFinderProspectUpdateSchema,
+  type DoNotContactFinderProspectUpdate,
+} from "./do-not-contact-finder-prospect-update.js";
 
 export type FinderProspectUpdate = {
   /** A teammate's user id, or null for nobody */
@@ -15,7 +18,7 @@ export type FinderProspectUpdate = {
   /**
    * Marks this person do not contact across the organization. Lifting the mark is done in the app.
    */
-  doNotContact?: DoNotContact1;
+  doNotContact?: DoNotContactFinderProspectUpdate;
   /** A follow-up date, `YYYY-MM-DD`, or null to clear it. Saved prospects only. */
   followUpOn?: string | null;
   /** Properties the service sent or accepts beyond those declared. */
@@ -26,7 +29,7 @@ const finderProspectUpdateProperties: s.Shape<FinderProspectUpdate> = {
   assigneeUserId: s.optionalNullable(s.string()),
   tags: s.optional(s.array(s.string())),
   note: s.optionalNullable(s.string()),
-  doNotContact: s.optional(s.lazy(() => doNotContact1Schema)),
+  doNotContact: s.optional(s.lazy(() => doNotContactFinderProspectUpdateSchema)),
   followUpOn: s.optionalNullable(s.string()),
   _keysMap: {
     assigneeUserId: "assignee_user_id",

@@ -5,8 +5,8 @@ export type Deleted = {
   /** Prefixed id (`part_…`) */
   id: string;
   object: string;
-  /** @default "True" */
-  deleted?: "True";
+  /** @default true */
+  deleted?: true;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -14,7 +14,7 @@ export type Deleted = {
 const deletedProperties: s.Shape<Deleted> = {
   id: s.string(),
   object: s.string(),
-  deleted: s.defaulted(s.literal("True"), "True"),
+  deleted: s.defaulted(s.literal(true), true),
 };
 
 export const deletedInternalSchema: Schema<Deleted> = s.object<Deleted>(deletedProperties, {

@@ -139,16 +139,19 @@ import { finderThreadDetailInternalSchema, type FinderThreadDetail } from "../mo
 import { finderThreadPageInternalSchema, type FinderThreadPage } from "../models/finder-thread-page.js";
 import { fitSchema, type Fit } from "../models/fit.js";
 import { hasEmailSchema, type HasEmail } from "../models/has-email.js";
-import {
-  kind1AffiliaterailComRecruitAffiliatesAiApiSchema,
-  type Kind1AffiliaterailComRecruitAffiliatesAiApi,
-} from "../models/kind1-affiliaterail-com-recruit-affiliates-ai-api.js";
+import { kindSearchSchema, type KindSearch } from "../models/kind-search.js";
 import { sortSchema, type Sort } from "../models/sort.js";
+import {
+  stageGetV1FinderLanesSchema,
+  type StageGetV1FinderLanes,
+} from "../models/stage-get-v1-finder-lanes.js";
 import { stageSchema, type Stage } from "../models/stage.js";
-import { stage12Schema, type Stage12 } from "../models/stage12.js";
+import { viewGetV1FinderSavedSchema, type ViewGetV1FinderSaved } from "../models/view-get-v1-finder-saved.js";
+import {
+  viewGetV1FinderThreadsSchema,
+  type ViewGetV1FinderThreads,
+} from "../models/view-get-v1-finder-threads.js";
 import { viewSchema, type View } from "../models/view.js";
-import { view1Schema, type View1 } from "../models/view1.js";
-import { view2Schema, type View2 } from "../models/view2.js";
 import type { Servers } from "../servers.js";
 
 export class RecruitAffiliatesAi {
@@ -444,11 +447,7 @@ export class RecruitAffiliatesAi {
         auth: this.#auth.bearerAuth,
         pathParams: [],
         query: [
-          {
-            name: "kind",
-            value: request.kind,
-            schema: s.optional(s.lazy(() => kind1AffiliaterailComRecruitAffiliatesAiApiSchema)),
-          },
+          { name: "kind", value: request.kind, schema: s.optional(s.lazy(() => kindSearchSchema)) },
           { name: "limit", value: request.limit, schema: s.optional(s.string()) },
           { name: "cursor", value: request.cursor, schema: s.optional(s.string()) },
         ],
@@ -620,7 +619,11 @@ export class RecruitAffiliatesAi {
         pathParams: [],
         query: [
           { name: "brand_id", value: request.brandId, schema: s.optional(s.string()) },
-          { name: "stage", value: request.stage, schema: s.optional(s.lazy(() => stage12Schema)) },
+          {
+            name: "stage",
+            value: request.stage,
+            schema: s.optional(s.lazy(() => stageGetV1FinderLanesSchema)),
+          },
           { name: "limit", value: request.limit, schema: s.optional(s.string()) },
           { name: "cursor", value: request.cursor, schema: s.optional(s.string()) },
         ],
@@ -1023,7 +1026,7 @@ export class RecruitAffiliatesAi {
         pathParams: [],
         query: [
           { name: "brand_id", value: request.brandId, schema: s.optional(s.string()) },
-          { name: "view", value: request.view, schema: s.optional(s.lazy(() => view1Schema)) },
+          { name: "view", value: request.view, schema: s.optional(s.lazy(() => viewGetV1FinderSavedSchema)) },
           { name: "channel", value: request.channel, schema: s.optional(s.lazy(() => channelSchema)) },
           { name: "fit", value: request.fit, schema: s.optional(s.lazy(() => fitSchema)) },
           { name: "search", value: request.search, schema: s.optional(s.string()) },
@@ -1332,7 +1335,11 @@ export class RecruitAffiliatesAi {
         auth: this.#auth.bearerAuth,
         pathParams: [],
         query: [
-          { name: "view", value: request.view, schema: s.optional(s.lazy(() => view2Schema)) },
+          {
+            name: "view",
+            value: request.view,
+            schema: s.optional(s.lazy(() => viewGetV1FinderThreadsSchema)),
+          },
           { name: "filter", value: request.filter, schema: s.optional(s.lazy(() => filterSchema)) },
           { name: "inbox_id", value: request.inboxId, schema: s.optional(s.string()) },
           { name: "owner_user_id", value: request.ownerUserId, schema: s.optional(s.string()) },
@@ -2560,7 +2567,7 @@ export namespace RecruitAffiliatesAi {
   }
 
   export type GetV1FinderCreditsLedgerRequest = {
-    kind?: Kind1AffiliaterailComRecruitAffiliatesAiApi;
+    kind?: KindSearch;
     /** 1 to 100, default 25 */
     limit?: string;
     /** `next_cursor` from the previous page, with the same filters */
@@ -2720,7 +2727,7 @@ export namespace RecruitAffiliatesAi {
     /** Which brand. Defaults to the organization's oldest. */
     brandId?: string;
     /** Only this stage's lanes */
-    stage?: Stage12;
+    stage?: StageGetV1FinderLanes;
     /** 1 to 100, default 25 */
     limit?: string;
     /** `next_cursor` from the previous page, with the same filters */
@@ -2730,7 +2737,7 @@ export namespace RecruitAffiliatesAi {
   export const getV1FinderLanesRequestSchema: Schema<GetV1FinderLanesRequest> = s.lazySchema(() =>
     s.object<GetV1FinderLanesRequest>({
       brandId: s.optional(s.string().check(s.pattern("^(sample_)?fbr_"))),
-      stage: s.optional(s.lazy(() => stage12Schema)),
+      stage: s.optional(s.lazy(() => stageGetV1FinderLanesSchema)),
       limit: s.optional(s.string()),
       cursor: s.optional(s.string()),
     }),
@@ -3131,7 +3138,7 @@ export namespace RecruitAffiliatesAi {
     /** Which brand. Defaults to the organization's oldest. */
     brandId?: string;
     /** Default `saved` */
-    view?: View1;
+    view?: ViewGetV1FinderSaved;
     channel?: Channel;
     fit?: Fit;
     /** Matches a name, domain or handle */
@@ -3157,7 +3164,7 @@ export namespace RecruitAffiliatesAi {
   export const getV1FinderSavedRequestSchema: Schema<GetV1FinderSavedRequest> = s.lazySchema(() =>
     s.object<GetV1FinderSavedRequest>({
       brandId: s.optional(s.string().check(s.pattern("^(sample_)?fbr_"))),
-      view: s.optional(s.lazy(() => view1Schema)),
+      view: s.optional(s.lazy(() => viewGetV1FinderSavedSchema)),
       channel: s.optional(s.lazy(() => channelSchema)),
       fit: s.optional(s.lazy(() => fitSchema)),
       search: s.optional(s.string().check(s.maxLength(80))),
@@ -3435,7 +3442,7 @@ export namespace RecruitAffiliatesAi {
      * `replies` (the default): every thread they've written on. `needs_reply`: their message is the
      * latest and it's interested or a question. `snoozed`, or `all` for everything sent.
      */
-    view?: View2;
+    view?: ViewGetV1FinderThreads;
     /** One kind of reply */
     filter?: Filter;
     /** One mailbox, from `GET /settings` */
@@ -3453,7 +3460,7 @@ export namespace RecruitAffiliatesAi {
 
   export const getV1FinderThreadsRequestSchema: Schema<GetV1FinderThreadsRequest> = s.lazySchema(() =>
     s.object<GetV1FinderThreadsRequest>({
-      view: s.optional(s.lazy(() => view2Schema)),
+      view: s.optional(s.lazy(() => viewGetV1FinderThreadsSchema)),
       filter: s.optional(s.lazy(() => filterSchema)),
       inboxId: s.optional(s.string().check(s.pattern("^(sample_)?fin_"))),
       ownerUserId: s.optional(s.string()),

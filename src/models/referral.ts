@@ -18,7 +18,7 @@ export type Referral = {
   /** Prefixed id (`lnk_…`) */
   linkId: string | null;
   landingUrl: string | null;
-  utm?: Record<string, unknown>;
+  utm?: unknown;
   trackedBy: TrackedBy;
   status: StatusAffiliaterailComReferralsApi;
   /** ISO-8601, UTC */
@@ -38,7 +38,7 @@ const referralProperties: s.Shape<Referral> = {
   partnerId: s.string(),
   linkId: s.nullable(s.string()),
   landingUrl: s.nullable(s.string()),
-  utm: s.optional(s.record(s.string(), s.unknown())),
+  utm: s.optional(s.unknown()),
   trackedBy: trackedBySchema,
   status: statusAffiliaterailComReferralsApiSchema,
   expiresAt: s.dateTime(),

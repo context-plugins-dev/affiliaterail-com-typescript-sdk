@@ -26,7 +26,10 @@ import {
   statusAffiliaterailComCommissionsApiSchema,
   type StatusAffiliaterailComCommissionsApi,
 } from "../models/status-affiliaterail-com-commissions-api.js";
-import { status2Schema, type Status2 } from "../models/status2.js";
+import {
+  statusGetV1CommissionsMaturingSchema,
+  type StatusGetV1CommissionsMaturing,
+} from "../models/status-get-v1-commissions-maturing.js";
 import { expandSchema, type Expand } from "../models/unions/expand.js";
 import { includeSchema, type Include } from "../models/unions/include.js";
 import type { Servers } from "../servers.js";
@@ -178,7 +181,11 @@ export class Commissions {
           { name: "expand[]", value: request.expand, schema: s.optional(s.lazy(() => expandSchema)) },
           { name: "include[]", value: request.include, schema: s.optional(s.lazy(() => includeSchema)) },
           { name: "partner_id", value: request.partnerId, schema: s.optional(s.string()) },
-          { name: "status", value: request.status, schema: s.optional(s.lazy(() => status2Schema)) },
+          {
+            name: "status",
+            value: request.status,
+            schema: s.optional(s.lazy(() => statusGetV1CommissionsMaturingSchema)),
+          },
         ],
         headers: [],
         body: { kind: "empty" },
@@ -412,7 +419,7 @@ export namespace Commissions {
     include?: Include;
     partnerId?: string;
     /** Default: both */
-    status?: Status2;
+    status?: StatusGetV1CommissionsMaturing;
   };
 
   export class GetV1CommissionsMaturingError extends ApiError {

@@ -6,8 +6,8 @@ export type FinderWebhookDeleted = {
   id: string;
   /** @default "finder_webhook_endpoint" */
   object?: "finder_webhook_endpoint";
-  /** @default "True" */
-  deleted?: "True";
+  /** @default true */
+  deleted?: true;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -15,7 +15,7 @@ export type FinderWebhookDeleted = {
 const finderWebhookDeletedProperties: s.Shape<FinderWebhookDeleted> = {
   id: s.string(),
   object: s.defaulted(s.literal("finder_webhook_endpoint"), "finder_webhook_endpoint"),
-  deleted: s.defaulted(s.literal("True"), "True"),
+  deleted: s.defaulted(s.literal(true), true),
 };
 
 export const finderWebhookDeletedInternalSchema: Schema<FinderWebhookDeleted> =

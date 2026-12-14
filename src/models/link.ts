@@ -21,7 +21,7 @@ export type Link = {
   shortSlug: string | null;
   shortDomain: string | null;
   label: string | null;
-  rateOverride?: Record<string, unknown>;
+  rateOverride?: unknown;
   stats?: StatsAffiliaterailComLinksApi;
   /** ISO-8601, UTC */
   createdAt: Date;
@@ -43,7 +43,7 @@ const linkProperties: s.Shape<Link> = {
   shortSlug: s.nullable(s.string()),
   shortDomain: s.nullable(s.string()),
   label: s.nullable(s.string()),
-  rateOverride: s.optional(s.record(s.string(), s.unknown())),
+  rateOverride: s.optional(s.unknown()),
   stats: s.optional(s.lazy(() => statsAffiliaterailComLinksApiSchema)),
   createdAt: s.dateTime(),
   updatedAt: s.dateTime(),

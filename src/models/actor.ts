@@ -1,9 +1,9 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { kind7Schema, type Kind7 } from "./kind7.js";
+import { kindActorSchema, type KindActor } from "./kind-actor.js";
 
 export type Actor = {
-  kind: Kind7;
+  kind: KindActor;
   /** The teammate's id from `GET /team`, or null for the system */
   memberId: string | null;
   name: string | null;
@@ -13,7 +13,7 @@ export type Actor = {
 
 export const actorSchema: Schema<Actor> = s.object<Actor>(
   {
-    kind: kind7Schema,
+    kind: kindActorSchema,
     memberId: s.nullable(s.string()),
     name: s.nullable(s.string()),
     _keysMap: {

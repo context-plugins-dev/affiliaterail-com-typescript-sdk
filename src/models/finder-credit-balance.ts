@@ -1,12 +1,9 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import {
-  kind1AffiliaterailComRecruitAffiliatesAiApiSchema,
-  type Kind1AffiliaterailComRecruitAffiliatesAiApi,
-} from "./kind1-affiliaterail-com-recruit-affiliates-ai-api.js";
+import { kindSearchSchema, type KindSearch } from "./kind-search.js";
 
 export type FinderCreditBalance = {
-  kind: Kind1AffiliaterailComRecruitAffiliatesAiApi;
+  kind: KindSearch;
   /** This period's allowance. Null means no limit. */
   allowance: number | null;
   /** Spent this period, net of refunds */
@@ -21,7 +18,7 @@ export type FinderCreditBalance = {
 
 export const finderCreditBalanceSchema: Schema<FinderCreditBalance> = s.object<FinderCreditBalance>(
   {
-    kind: kind1AffiliaterailComRecruitAffiliatesAiApiSchema,
+    kind: kindSearchSchema,
     allowance: s.nullable(s.int()),
     spent: s.int(),
     remaining: s.nullable(s.int()),

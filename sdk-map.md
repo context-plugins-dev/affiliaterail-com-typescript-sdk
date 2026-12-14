@@ -303,7 +303,7 @@ Each page below carries one block per operation, with bullets in the fixed order
 | Group | Count | Directory |
 | --- | --- | --- |
 | Objects (plain `type`, no class) | 248 | `src/models/` |
-| Enums (open; const companion plus schema) | 85 | `src/models/` |
+| Enums (open; const companion plus schema) | 84 | `src/models/` |
 | Unions | 4 | `src/models/unions/` |
 | Typed error classes (`ApiError` subclass, one per typed operation) | 154 | `src/resources/`, in the declaring module's namespace |
 

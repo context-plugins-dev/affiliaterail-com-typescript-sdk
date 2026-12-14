@@ -1,7 +1,7 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { state1Schema, type State1 } from "./state1.js";
-import { type2Schema, type Type2 } from "./type2.js";
+import { stateFinderSearchSchema, type StateFinderSearch } from "./state-finder-search.js";
+import { typeFinderSearchSchema, type TypeFinderSearch } from "./type-finder-search.js";
 
 export type FinderSearch = {
   /** Prefixed id (`fsc_…`) */
@@ -10,7 +10,7 @@ export type FinderSearch = {
   object?: "finder_search";
   /** Prefixed id (`fbr_…`) */
   brandId: string;
-  type: Type2;
+  type: TypeFinderSearch;
   /**
    * What was searched: the topic, the competitor's domain or handle, the YouTube channel, or for
    * `clone` the creators it started from
@@ -20,7 +20,7 @@ export type FinderSearch = {
   country: string | null;
   /** What the app calls it in Recent searches */
   label: string;
-  state: State1;
+  state: StateFinderSearch;
   found: number;
   error: string | null;
   /** True when the search failed and its credit came back */
@@ -38,11 +38,11 @@ const finderSearchProperties: s.Shape<FinderSearch> = {
   id: s.string(),
   object: s.defaulted(s.literal("finder_search"), "finder_search"),
   brandId: s.string(),
-  type: type2Schema,
+  type: typeFinderSearchSchema,
   seed: s.string(),
   country: s.nullable(s.string()),
   label: s.string(),
-  state: state1Schema,
+  state: stateFinderSearchSchema,
   found: s.int(),
   error: s.nullable(s.string()),
   creditRefunded: s.boolean(),

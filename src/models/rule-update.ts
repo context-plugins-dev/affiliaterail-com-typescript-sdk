@@ -2,7 +2,11 @@ import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { Action, actionSchema } from "./action.js";
 import { ApprovalMode, approvalModeSchema } from "./approval-mode.js";
-import { branch1InternalSchema, branch1Schema, type Branch1 } from "./branch1.js";
+import {
+  branchWithoutPositionInternalSchema,
+  branchWithoutPositionSchema,
+  type BranchWithoutPosition,
+} from "./branch-without-position.js";
 import { RateType, rateTypeSchema } from "./rate-type.js";
 import {
   StatusAffiliaterailComCommissionRulesApi,
@@ -32,7 +36,7 @@ export type RuleUpdate = {
   priority?: number;
   /** @default StatusAffiliaterailComCommissionRulesApi.Active */
   status?: StatusAffiliaterailComCommissionRulesApi;
-  branches?: Branch1[];
+  branches?: BranchWithoutPosition[];
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -53,7 +57,7 @@ const ruleUpdateProperties: s.Shape<RuleUpdate> = {
     statusAffiliaterailComCommissionRulesApiSchema,
     StatusAffiliaterailComCommissionRulesApi.Active,
   ),
-  branches: s.optional(s.array(s.lazy(() => branch1InternalSchema))),
+  branches: s.optional(s.array(s.lazy(() => branchWithoutPositionInternalSchema))),
   _keysMap: {
     groupId: "group_id",
     partnerId: "partner_id",
@@ -77,7 +81,7 @@ export const ruleUpdateSchema: Schema<RuleUpdate> = s.lazySchema(() =>
       partnerId: s.optionalNullable(s.string().check(s.pattern("^(sample_)?part_"))),
       rateValue: s.defaulted(s.int().check(s.gte(0)), 2000),
       approvalDelayDays: s.optionalNullable(s.int().check(s.gte(1))),
-      branches: s.optional(s.array(s.lazy(() => branch1Schema))),
+      branches: s.optional(s.array(s.lazy(() => branchWithoutPositionSchema))),
     },
     { additionalProperties: s.json() },
   ),

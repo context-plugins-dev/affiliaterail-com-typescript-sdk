@@ -149,13 +149,13 @@ Accessor: `client.recruitAffiliatesAi` · Source: `src/resources/recruit-affilia
 
 | Field | Channel | Type | Req |
 | --- | --- | --- | --- |
-| `kind` | `query` | `Kind1AffiliaterailComRecruitAffiliatesAiApi` | no |
+| `kind` | `query` | `KindSearch` | no |
 | `limit` | `query` | `string` | no |
 | `cursor` | `query` | `string` | no |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `Kind1AffiliaterailComRecruitAffiliatesAiApi` | `kind1AffiliaterailComRecruitAffiliatesAiApiSchema` | `src/models/kind1-affiliaterail-com-recruit-affiliates-ai-api.ts` |
+| `KindSearch` | `kindSearchSchema` | `src/models/kind-search.ts` |
 | `FinderCreditEntryPage` | `finderCreditEntryPageSchema` | `src/models/finder-credit-entry-page.ts` |
 | `FinderError` | `finderErrorSchema` | `src/models/finder-error.ts` |
 
@@ -241,13 +241,13 @@ Accessor: `client.recruitAffiliatesAi` · Source: `src/resources/recruit-affilia
 | Field | Channel | Wire | Type | Req |
 | --- | --- | --- | --- | --- |
 | `brandId` | `query` | `brand_id` | `string` | no |
-| `stage` | `query` | — | `Stage12` | no |
+| `stage` | `query` | — | `StageGetV1FinderLanes` | no |
 | `limit` | `query` | — | `string` | no |
 | `cursor` | `query` | — | `string` | no |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `Stage12` | `stage12Schema` | `src/models/stage12.ts` |
+| `StageGetV1FinderLanes` | `stageGetV1FinderLanesSchema` | `src/models/stage-get-v1-finder-lanes.ts` |
 | `FinderLanePage` | `finderLanePageSchema` | `src/models/finder-lane-page.ts` |
 | `FinderError` | `finderErrorSchema` | `src/models/finder-error.ts` |
 
@@ -471,7 +471,7 @@ Accessor: `client.recruitAffiliatesAi` · Source: `src/resources/recruit-affilia
 | Field | Channel | Wire | Type | Req |
 | --- | --- | --- | --- | --- |
 | `brandId` | `query` | `brand_id` | `string` | no |
-| `view` | `query` | — | `View1` | no |
+| `view` | `query` | — | `ViewGetV1FinderSaved` | no |
 | `channel` | `query` | — | `Channel` | no |
 | `fit` | `query` | — | `Fit` | no |
 | `search` | `query` | — | `string` | no |
@@ -488,7 +488,7 @@ Accessor: `client.recruitAffiliatesAi` · Source: `src/resources/recruit-affilia
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `View1` | `view1Schema` | `src/models/view1.ts` |
+| `ViewGetV1FinderSaved` | `viewGetV1FinderSavedSchema` | `src/models/view-get-v1-finder-saved.ts` |
 | `Channel` | `channelSchema` | `src/models/channel.ts` |
 | `Fit` | `fitSchema` | `src/models/fit.ts` |
 | `Stage` | `stageSchema` | `src/models/stage.ts` |
@@ -640,7 +640,7 @@ Accessor: `client.recruitAffiliatesAi` · Source: `src/resources/recruit-affilia
 
 | Field | Channel | Wire | Type | Req |
 | --- | --- | --- | --- | --- |
-| `view` | `query` | — | `View2` | no |
+| `view` | `query` | — | `ViewGetV1FinderThreads` | no |
 | `filter` | `query` | — | `Filter` | no |
 | `inboxId` | `query` | `inbox_id` | `string` | no |
 | `ownerUserId` | `query` | `owner_user_id` | `string` | no |
@@ -651,7 +651,7 @@ Accessor: `client.recruitAffiliatesAi` · Source: `src/resources/recruit-affilia
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `View2` | `view2Schema` | `src/models/view2.ts` |
+| `ViewGetV1FinderThreads` | `viewGetV1FinderThreadsSchema` | `src/models/view-get-v1-finder-threads.ts` |
 | `Filter` | `filterSchema` | `src/models/filter.ts` |
 | `Stage` | `stageSchema` | `src/models/stage.ts` |
 | `FinderThreadPage` | `finderThreadPageSchema` | `src/models/finder-thread-page.ts` |

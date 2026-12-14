@@ -1,9 +1,9 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { type1Schema, type Type1 } from "./type1.js";
+import { typeFinderDealRateSchema, type TypeFinderDealRate } from "./type-finder-deal-rate.js";
 
 export type FinderDealRate = {
-  type: Type1;
+  type: TypeFinderDealRate;
   /** Percent rates: basis points, 2000 is 20% */
   rateBps?: number | null;
   /** Fixed rates: integer minor units, 1500 is 15.00 */
@@ -15,7 +15,7 @@ export type FinderDealRate = {
 };
 
 const finderDealRateProperties: s.Shape<FinderDealRate> = {
-  type: type1Schema,
+  type: typeFinderDealRateSchema,
   rateBps: s.optionalNullable(s.int()),
   amountMinor: s.optionalNullable(s.int()),
   currency: s.optionalNullable(s.string()),

@@ -1,9 +1,6 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import {
-  Status2AffiliaterailComPartnersApi,
-  status2AffiliaterailComPartnersApiSchema,
-} from "./status2-affiliaterail-com-partners-api.js";
+import { StatusPartnerCreate, statusPartnerCreateSchema } from "./status-partner-create.js";
 
 export type PartnerCreate = {
   /** Prefixed id (`prg_…`) */
@@ -21,9 +18,9 @@ export type PartnerCreate = {
   /**
    * `pending` puts the partner in the review queue instead of activating them
    *
-   * @default Status2AffiliaterailComPartnersApi.Active
+   * @default StatusPartnerCreate.Active
    */
-  status?: Status2AffiliaterailComPartnersApi;
+  status?: StatusPartnerCreate;
   /** Your own key/value data, stored as given */
   metadata?: Record<string, unknown> | null;
   /** Properties the service sent or accepts beyond those declared. */
@@ -40,7 +37,7 @@ const partnerCreateProperties: s.Shape<PartnerCreate> = {
   countryCode: s.optional(s.string()),
   handle: s.optional(s.string()),
   groupId: s.optional(s.string()),
-  status: s.defaulted(status2AffiliaterailComPartnersApiSchema, Status2AffiliaterailComPartnersApi.Active),
+  status: s.defaulted(statusPartnerCreateSchema, StatusPartnerCreate.Active),
   metadata: s.optionalNullable(s.record(s.string(), s.unknown())),
   _keysMap: {
     programId: "program_id",

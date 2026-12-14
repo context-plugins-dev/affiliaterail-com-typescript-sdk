@@ -14,7 +14,7 @@ export type Application = {
   /** Prefixed id (`part_…`) */
   partnerId: string | null;
   email: string;
-  answers?: Record<string, unknown>;
+  answers?: unknown;
   source: string | null;
   status: Status;
   reviewedByUserId: string | null;
@@ -36,7 +36,7 @@ const applicationProperties: s.Shape<Application> = {
   groupId: s.nullable(s.string()),
   partnerId: s.nullable(s.string()),
   email: s.string(),
-  answers: s.optional(s.record(s.string(), s.unknown())),
+  answers: s.optional(s.unknown()),
   source: s.nullable(s.string()),
   status: statusSchema,
   reviewedByUserId: s.nullable(s.string()),

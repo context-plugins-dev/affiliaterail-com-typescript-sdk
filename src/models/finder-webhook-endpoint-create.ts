@@ -1,12 +1,15 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { Kind1, kind1Schema } from "./kind1.js";
+import {
+  KindFinderWebhookEndpointCreate,
+  kindFinderWebhookEndpointCreateSchema,
+} from "./kind-finder-webhook-endpoint-create.js";
 
 export type FinderWebhookEndpointCreate = {
   /** A public https:// address */
   url: string;
-  /** @default Kind1.Webhook */
-  kind?: Kind1;
+  /** @default KindFinderWebhookEndpointCreate.Webhook */
+  kind?: KindFinderWebhookEndpointCreate;
   /** Event names from the catalogue on the webhooks docs page. Leave empty for every event. */
   eventTypes?: string[];
   /** false makes a test endpoint @default true */
@@ -17,7 +20,7 @@ export type FinderWebhookEndpointCreate = {
 
 const finderWebhookEndpointCreateProperties: s.Shape<FinderWebhookEndpointCreate> = {
   url: s.string(),
-  kind: s.defaulted(kind1Schema, Kind1.Webhook),
+  kind: s.defaulted(kindFinderWebhookEndpointCreateSchema, KindFinderWebhookEndpointCreate.Webhook),
   eventTypes: s.optional(s.array(s.string())),
   livemode: s.defaulted(s.boolean(), true),
   _keysMap: {

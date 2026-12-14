@@ -1,9 +1,9 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { kind3Schema, type Kind3 } from "./kind3.js";
+import { kindSourceSchema, type KindSource } from "./kind-source.js";
 
 export type Source = {
-  kind: Kind3;
+  kind: KindSource;
   listId: string | null;
   stage: string | null;
   /** The segment the campaign was picked from, when `kind` is `segment` */
@@ -14,7 +14,7 @@ export type Source = {
 
 export const sourceSchema: Schema<Source> = s.object<Source>(
   {
-    kind: kind3Schema,
+    kind: kindSourceSchema,
     listId: s.nullable(s.string()),
     stage: s.nullable(s.string()),
     segmentId: s.nullable(s.string()),

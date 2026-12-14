@@ -1,7 +1,10 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { rateTypeSchema, type RateType } from "./rate-type.js";
-import { condition4Schema, type Condition4 } from "./unions/condition4.js";
+import {
+  conditionRuleBranchAnyOfSchema,
+  type ConditionRuleBranchAnyOf,
+} from "./unions/condition-rule-branch-any-of.js";
 
 export type RuleBranch = {
   /** Prefixed id (`flb_…`) */
@@ -16,7 +19,7 @@ export type RuleBranch = {
    * A comparison `{ field, op, value }` or a group `{ all: [...] }`, `{ any: [...] }`, `{ not: ...
    * }`. Numeric ranges are inclusive.
    */
-  conditions: Condition4;
+  conditions: ConditionRuleBranchAnyOf;
   rateType: RateType;
   rateValue: number;
   /** ISO-8601, UTC */
@@ -33,7 +36,7 @@ const ruleBranchProperties: s.Shape<RuleBranch> = {
   ruleId: s.string(),
   position: s.int(),
   label: s.nullable(s.string()),
-  conditions: condition4Schema,
+  conditions: conditionRuleBranchAnyOfSchema,
   rateType: rateTypeSchema,
   rateValue: s.int(),
   createdAt: s.dateTime(),

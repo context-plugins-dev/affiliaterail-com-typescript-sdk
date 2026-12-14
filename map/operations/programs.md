@@ -47,12 +47,12 @@ Accessor: `client.programs` · Source: `src/resources/programs.ts` · 3 operatio
 | --- | --- | --- | --- | --- |
 | `id` | `path` | — | `string` | yes |
 | `expand` | `query` | `expand[]` | `Expand` | no |
-| `include` | `query` | `include[]` | `Include1` | no |
+| `include` | `query` | `include[]` | `IncludeGetV1ProgramsById` | no |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `Expand` | `expandSchema` | `src/models/unions/expand.ts` |
-| `Include1` | `include1Schema` | `src/models/unions/include1.ts` |
+| `IncludeGetV1ProgramsById` | `includeGetV1ProgramsByIdSchema` | `src/models/unions/include-get-v1-programs-by-id.ts` |
 | `Program` | `programSchema` | `src/models/program.ts` |
 | `Error` | `errorSchema` | `src/models/error.ts` |
 

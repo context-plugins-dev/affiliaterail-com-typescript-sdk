@@ -1,9 +1,9 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { kind2Schema, type Kind2 } from "./kind2.js";
+import { kindFinderCloneSeedSchema, type KindFinderCloneSeed } from "./kind-finder-clone-seed.js";
 
 export type FinderCloneSeed = {
-  kind: Kind2;
+  kind: KindFinderCloneSeed;
   /** The stable key: a host, a lower-case handle, a YouTube channel ref or a podcast id */
   key: string;
   /** A link a person can open */
@@ -18,7 +18,7 @@ export type FinderCloneSeed = {
 
 export const finderCloneSeedSchema: Schema<FinderCloneSeed> = s.object<FinderCloneSeed>(
   {
-    kind: kind2Schema,
+    kind: kindFinderCloneSeedSchema,
     key: s.string(),
     url: s.string(),
     label: s.string(),

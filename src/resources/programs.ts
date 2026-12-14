@@ -16,8 +16,11 @@ import {
 } from "../models/program-update.js";
 import { programInternalSchema, type Program } from "../models/program.js";
 import { expandSchema, type Expand } from "../models/unions/expand.js";
+import {
+  includeGetV1ProgramsByIdSchema,
+  type IncludeGetV1ProgramsById,
+} from "../models/unions/include-get-v1-programs-by-id.js";
 import { includeSchema, type Include } from "../models/unions/include.js";
-import { include1Schema, type Include1 } from "../models/unions/include1.js";
 import type { Servers } from "../servers.js";
 
 export class Programs {
@@ -102,7 +105,11 @@ export class Programs {
         pathParams: [{ name: "id", value: request.id, schema: s.string() }],
         query: [
           { name: "expand[]", value: request.expand, schema: s.optional(s.lazy(() => expandSchema)) },
-          { name: "include[]", value: request.include, schema: s.optional(s.lazy(() => include1Schema)) },
+          {
+            name: "include[]",
+            value: request.include,
+            schema: s.optional(s.lazy(() => includeGetV1ProgramsByIdSchema)),
+          },
         ],
         headers: [],
         body: { kind: "empty" },
@@ -190,14 +197,14 @@ export namespace Programs {
     /** No relations on this resource */
     expand?: Expand;
     /** Extras to include: stats */
-    include?: Include1;
+    include?: IncludeGetV1ProgramsById;
   };
 
   export const getV1ProgramsByIdRequestSchema: Schema<GetV1ProgramsByIdRequest> = s.lazySchema(() =>
     s.object<GetV1ProgramsByIdRequest>({
       id: s.string().check(s.pattern("^(sample_)?prg_")),
       expand: s.optional(s.lazy(() => expandSchema)),
-      include: s.optional(s.lazy(() => include1Schema)),
+      include: s.optional(s.lazy(() => includeGetV1ProgramsByIdSchema)),
     }),
   );
 

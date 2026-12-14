@@ -1,10 +1,7 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { countsSchema, type Counts } from "./counts.js";
-import {
-  status1AffiliaterailComMessagingApiSchema,
-  type Status1AffiliaterailComMessagingApi,
-} from "./status1-affiliaterail-com-messaging-api.js";
+import { statusSequenceSchema, type StatusSequence } from "./status-sequence.js";
 import {
   triggerAffiliaterailComMessagingApiSchema,
   type TriggerAffiliaterailComMessagingApi,
@@ -18,7 +15,7 @@ export type Sequence = {
   /** Prefixed id (`prg_…`) */
   programId: string;
   name: string;
-  status: Status1AffiliaterailComMessagingApi;
+  status: StatusSequence;
   trigger: TriggerAffiliaterailComMessagingApi;
   triggerDays: number | null;
   steps: number;
@@ -36,7 +33,7 @@ const sequenceProperties: s.Shape<Sequence> = {
   object: s.defaulted(s.literal("sequence"), "sequence"),
   programId: s.string(),
   name: s.string(),
-  status: status1AffiliaterailComMessagingApiSchema,
+  status: statusSequenceSchema,
   trigger: triggerAffiliaterailComMessagingApiSchema,
   triggerDays: s.nullable(s.int()),
   steps: s.int(),

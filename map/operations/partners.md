@@ -48,7 +48,7 @@ Accessor: `client.partners` · Source: `src/resources/partners.ts` · 6 operatio
 | `endingBefore` | `query` | `ending_before` | `string` | no |
 | `expand` | `query` | `expand[]` | `Expand` | no |
 | `include` | `query` | `include[]` | `Include` | no |
-| `status` | `query` | — | `Status1AffiliaterailComPartnersApi` | no |
+| `status` | `query` | — | `StatusPending` | no |
 | `groupId` | `query` | `group_id` | `string` | no |
 | `email` | `query` | — | `string` | no |
 | `handle` | `query` | — | `string` | no |
@@ -58,7 +58,7 @@ Accessor: `client.partners` · Source: `src/resources/partners.ts` · 6 operatio
 | --- | --- | --- |
 | `Expand` | `expandSchema` | `src/models/unions/expand.ts` |
 | `Include` | `includeSchema` | `src/models/unions/include.ts` |
-| `Status1AffiliaterailComPartnersApi` | `status1AffiliaterailComPartnersApiSchema` | `src/models/status1-affiliaterail-com-partners-api.ts` |
+| `StatusPending` | `statusPendingSchema` | `src/models/status-pending.ts` |
 | `PartnerList` | `partnerListSchema` | `src/models/partner-list.ts` |
 | `Error` | `errorSchema` | `src/models/error.ts` |
 
@@ -96,7 +96,7 @@ Accessor: `client.partners` · Source: `src/resources/partners.ts` · 6 operatio
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `Partner`
 - **Error**: `AffiliaterailComError` with `kind: "api"`, an instance of `Partners.PostV1PartnersError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"error"` [400] `Error` · `"error2"` [401] `Error` · `"error3"` [403] `Error` · `"error4"` [404] `Error` · `"v1Partners409Error1"` [409] `V1Partners409Error1` · `"error5"` [422] `Error` · `"error6"` [429] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"error"` [400] `Error` · `"error2"` [401] `Error` · `"error3"` [403] `Error` · `"error4"` [404] `Error` · `"v1Partners409ErrorPostV1Partners"` [409] `V1Partners409ErrorPostV1Partners` · `"error5"` [422] `Error` · `"error6"` [429] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Partners.PostV1PartnersRequest` (1):
 
@@ -109,7 +109,7 @@ Accessor: `client.partners` · Source: `src/resources/partners.ts` · 6 operatio
 | `PartnerCreate` | `partnerCreateSchema` | `src/models/partner-create.ts` |
 | `Partner` | `partnerSchema` | `src/models/partner.ts` |
 | `Error` | `errorSchema` | `src/models/error.ts` |
-| `V1Partners409Error1` | `v1Partners409Error1Schema` | `src/models/v1-partners409-error1.ts` |
+| `V1Partners409ErrorPostV1Partners` | `v1Partners409ErrorPostV1PartnersSchema` | `src/models/v1-partners409-error-post-v1-partners.ts` |
 
 ### postV1PartnersById
 
@@ -144,7 +144,7 @@ Accessor: `client.partners` · Source: `src/resources/partners.ts` · 6 operatio
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `MagicLink`
 - **Error**: `AffiliaterailComError` with `kind: "api"`, an instance of `Partners.PostV1PartnersByIdSsoError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"error"` [400] `Error` · `"error2"` [401] `Error` · `"error3"` [403] `Error` · `"error4"` [404] `Error` · `"error5"` [422] `Error` · `"error6"` [429] `Error` · `"error501"` [501] `Record<string, unknown>` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"error"` [400] `Error` · `"error2"` [401] `Error` · `"error3"` [403] `Error` · `"error4"` [404] `Error` · `"error5"` [422] `Error` · `"error6"` [429] `Error` · `"error501"` [501] `unknown` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Partners.PostV1PartnersByIdSsoRequest` (2):
 

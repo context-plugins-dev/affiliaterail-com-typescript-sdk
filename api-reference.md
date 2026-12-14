@@ -1831,7 +1831,7 @@ if (result.ok) {
 | <code>expand?</code> | <code>[Expand](src/models/unions/expand.ts)</code> | Relations to embed: partner, customer, sale, payout, rule |
 | <code>include?</code> | <code>[Include](src/models/unions/include.ts)</code> | Nothing to include on this resource |
 | <code>partnerId?</code> | <code>string</code> | - |
-| <code>status?</code> | <code>[Status2](src/models/status2.ts)</code> | Default: both |
+| <code>status?</code> | <code>[StatusGetV1CommissionsMaturing](src/models/status-get-v1-commissions-maturing.ts)</code> | Default: both |
 
 </dd>
 </dl>
@@ -2785,7 +2785,7 @@ if (result.ok) {
 | <code>expand?</code> | <code>[Expand](src/models/unions/expand.ts)</code> | Relations to embed: partner, referral, link |
 | <code>include?</code> | <code>[Include](src/models/unions/include.ts)</code> | Nothing to include on this resource |
 | <code>partnerId?</code> | <code>string</code> | - |
-| <code>status?</code> | <code>[Status1](src/models/status1.ts)</code> | - |
+| <code>status?</code> | <code>[StatusRefunded](src/models/status-refunded.ts)</code> | - |
 | <code>email?</code> | <code>string</code> | - |
 | <code>externalCustomerId?</code> | <code>string</code> | - |
 
@@ -4762,7 +4762,7 @@ if (result.ok) {
 | <code>endingBefore?</code> | <code>string</code> | Object id; returns the page before it (newer) |
 | <code>expand?</code> | <code>[Expand](src/models/unions/expand.ts)</code> | Relations to embed: group |
 | <code>include?</code> | <code>[Include](src/models/unions/include.ts)</code> | Extras to include: stats, tags |
-| <code>status?</code> | <code>[Status1AffiliaterailComPartnersApi](src/models/status1-affiliaterail-com-partners-api.ts)</code> | - |
+| <code>status?</code> | <code>[StatusPending](src/models/status-pending.ts)</code> | - |
 | <code>groupId?</code> | <code>string</code> | - |
 | <code>email?</code> | <code>string</code> | - |
 | <code>handle?</code> | <code>string</code> | - |
@@ -5896,7 +5896,7 @@ if (result.ok) {
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | Prefixed id (`prg_…`) |
 | <code>expand?</code> | <code>[Expand](src/models/unions/expand.ts)</code> | No relations on this resource |
-| <code>include?</code> | <code>[Include1](src/models/unions/include1.ts)</code> | Extras to include: stats |
+| <code>include?</code> | <code>[IncludeGetV1ProgramsById](src/models/unions/include-get-v1-programs-by-id.ts)</code> | Extras to include: stats |
 
 </dd>
 </dl>
@@ -7494,7 +7494,7 @@ if (result.ok) {
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>kind?</code> | <code>[Kind1AffiliaterailComRecruitAffiliatesAiApi](src/models/kind1-affiliaterail-com-recruit-affiliates-ai-api.ts)</code> | - |
+| <code>kind?</code> | <code>[KindSearch](src/models/kind-search.ts)</code> | - |
 | <code>limit?</code> | <code>string</code> | 1 to 100, default 25 |
 | <code>cursor?</code> | <code>string</code> | `next_cursor` from the previous page, with the same filters |
 
@@ -7878,7 +7878,7 @@ if (result.ok) {
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>brandId?</code> | <code>string</code> | Which brand. Defaults to the organization's oldest. |
-| <code>stage?</code> | <code>[Stage12](src/models/stage12.ts)</code> | Only this stage's lanes |
+| <code>stage?</code> | <code>[StageGetV1FinderLanes](src/models/stage-get-v1-finder-lanes.ts)</code> | Only this stage's lanes |
 | <code>limit?</code> | <code>string</code> | 1 to 100, default 25 |
 | <code>cursor?</code> | <code>string</code> | `next_cursor` from the previous page, with the same filters |
 
@@ -8761,7 +8761,7 @@ if (result.ok) {
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>brandId?</code> | <code>string</code> | Which brand. Defaults to the organization's oldest. |
-| <code>view?</code> | <code>[View1](src/models/view1.ts)</code> | Default `saved` |
+| <code>view?</code> | <code>[ViewGetV1FinderSaved](src/models/view-get-v1-finder-saved.ts)</code> | Default `saved` |
 | <code>channel?</code> | <code>[Channel](src/models/channel.ts)</code> | - |
 | <code>fit?</code> | <code>[Fit](src/models/fit.ts)</code> | - |
 | <code>search?</code> | <code>string</code> | Matches a name, domain or handle |
@@ -9429,7 +9429,7 @@ if (result.ok) {
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>view?</code> | <code>[View2](src/models/view2.ts)</code> | `replies` (the default): every thread they've written on. `needs_reply`: their message is the latest and it's interested or a question. `snoozed`, or `all` for everything sent. |
+| <code>view?</code> | <code>[ViewGetV1FinderThreads](src/models/view-get-v1-finder-threads.ts)</code> | `replies` (the default): every thread they've written on. `needs_reply`: their message is the latest and it's interested or a question. `snoozed`, or `all` for everything sent. |
 | <code>filter?</code> | <code>[Filter](src/models/filter.ts)</code> | One kind of reply |
 | <code>inboxId?</code> | <code>string</code> | One mailbox, from `GET /settings` |
 | <code>ownerUserId?</code> | <code>string</code> | A teammate's `user_id` from `GET /team`, or `unassigned` |
@@ -10738,7 +10738,7 @@ Moves a saved prospect to another stage, and into one of its lanes if you send `
 try {
   const response = await client.recruitAffiliatesAi.postV1FinderPipelineByDiscoveryIdStage({
     discoveryId: "fdi_7uSyy9FqVLCFWrdPeZaK",
-    body: { stage: Stage7.Saved },
+    body: { stage: StageFinderStageChange.Saved },
   });
   // TODO: Handle 'response' of type FinderStageResult
 } catch (err) {
@@ -10758,7 +10758,7 @@ try {
 const result = await client.recruitAffiliatesAi
   .postV1FinderPipelineByDiscoveryIdStage({
     discoveryId: "fdi_7uSyy9FqVLCFWrdPeZaK",
-    body: { stage: Stage7.Saved },
+    body: { stage: StageFinderStageChange.Saved },
   })
   .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
@@ -11412,7 +11412,7 @@ A test key answers a `queued` search that is stored nowhere and never runs. It s
 ```ts
 try {
   const response = await client.recruitAffiliatesAi.postV1FinderSearches({
-    body: { type: Type3.Topic, seed: "some example string" },
+    body: { type: TypeFinderSearchCreate.Topic, seed: "some example string" },
   });
   // TODO: Handle 'response' of type FinderSearch
 } catch (err) {
@@ -11430,7 +11430,7 @@ try {
 
 ```ts
 const result = await client.recruitAffiliatesAi
-  .postV1FinderSearches({ body: { type: Type3.Topic, seed: "some example string" } })
+  .postV1FinderSearches({ body: { type: TypeFinderSearchCreate.Topic, seed: "some example string" } })
   .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
@@ -12512,7 +12512,7 @@ if (result.ok) {
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>programId</code> | <code>string</code> | - |
-| <code>status?</code> | <code>[Status1AffiliaterailComRiskApi](src/models/status1-affiliaterail-com-risk-api.ts)</code> | - |
+| <code>status?</code> | <code>[StatusOpen](src/models/status-open.ts)</code> | - |
 | <code>partnerId?</code> | <code>string</code> | - |
 | <code>limit?</code> | <code>string</code> | 1 to 100, default 50 |
 | <code>offset?</code> | <code>string</code> | - |
